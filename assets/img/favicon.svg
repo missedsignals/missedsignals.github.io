@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="100 100 400 400">
+<title>Radiating light with eight concentric rings</title>
+<defs>
+  <radialGradient id="glow">
+    <stop offset="0" stop-color="white" stop-opacity="1"/>
+    <stop offset=".16" stop-color="white" stop-opacity=".95"/>
+    <stop offset=".42" stop-color="white" stop-opacity=".48"/>
+    <stop offset=".72" stop-color="white" stop-opacity=".12"/>
+    <stop offset="1" stop-color="white" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="core">
+    <stop offset="0" stop-color="white"/>
+    <stop offset=".55" stop-color="white" stop-opacity=".96"/>
+    <stop offset="1" stop-color="white" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="blur" x="-100%" y="-100%" width="300%" height="300%">
+    <feGaussianBlur stdDeviation="12"/>
+  </filter>
+  <filter id="rayblur" x="-100%" y="-100%" width="300%" height="300%">
+    <feGaussianBlur stdDeviation="4"/>
+  </filter>
+</defs>
+<rect width="600" height="600" fill="#00001e"/>
+<!-- Diffuse illumination -->
+<circle cx="300" cy="300" r="190" fill="url(#glow)" filter="url(#blur)" opacity=".65"/>
+
+<!-- Eight concentric rings -->
+<g fill="none" stroke="#c49f7c" stroke-linecap="round">
+  <circle id="circle2" cx="300" cy="300" r="70.00" stroke-width="5" opacity=".7"/>
+  <circle id="circle3" cx="300" cy="300" r="94.80" stroke-width="4.22" opacity=".6"/>
+  <circle id="circle4" cx="300" cy="300" r="123.20" stroke-width="3.17" opacity=".5"/>
+  <circle id="circle5" cx="300" cy="300" r="154.60" stroke-width="2.11" opacity=".4"/>
+  <circle id="circle6" cx="300" cy="300" r="189.30" stroke-width="1.58" opacity=".3"/>
+  <circle id="circle7" cx="300" cy="300" r="227.20" stroke-width="1.32" opacity=".2"/>
+  <circle id="circle8" cx="300" cy="300" r="270.00" stroke-width="1.06" opacity=".1"/>
+</g>
+<!-- Layered irregular central light source -->
+<circle cx="300" cy="300" r="40" fill="url(#glow)" opacity=".9"/>
+<path d="M300 222 C309 244 318 263 326 277 C345 288 367 295 380 300 C357 307 337 315 324 325 C315 343 307 365 300 381 C293 359 284 337 275 324 C258 314 237 306 220 300 C243 293 263 284 276 275 C286 258 294 238 300 222Z"
+      fill="#c49f7c" opacity=".25" filter="url(#blur)"/>
+<circle cx="300" cy="300" r="25" fill="url(#core)" opacity="1"/>
+<path d="M300 263 C306 278 313 290 326 300 C313 307 306 319 300 337 C294 319 286 307 273 300 C286 292 294 279 300 263Z"
+      fill="white" opacity=".72" filter="url(#rayblur)"/>
+<path d="M300 277 C305 289 311 296 323 300 C311 304 305 312 300 324 C295 312 288 304 277 300 C289 296 295 288 300 277Z"
+      fill="white" opacity=".95"/>
+</svg>
